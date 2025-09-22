@@ -34,35 +34,6 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install pynput psutil
 ```
-### Code:
-
-from pynput import keyboard
-
-def on_activate():
-    print("Hotkey pressed — benign demo")
-
-current = set()
-COMBO = {keyboard.Key.ctrl_l, keyboard.Key.shift_l, keyboard.KeyCode.from_char('h')}
-
-def on_press(key):
-    current.add(key)
-    try:
-        if all(k in current for k in COMBO):
-            on_activate()
-    except Exception:
-        pass
-
-def on_release(key):
-    if key in current:
-        current.remove(key)
-    if key == keyboard.Key.esc:
-        return False
-
-if __name__ == "__main__":
-    print("Press Ctrl+Shift+H to trigger, Esc to exit.")
-    with keyboard.Listener(on_press=on_press, on_release=on_release) as listener:
-        listener.join()
-e_hotkey_demo.py…]()
 
 ### 2. Run Safe Hotkey Demo
 
